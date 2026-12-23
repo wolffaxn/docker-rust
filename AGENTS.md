@@ -8,8 +8,8 @@ published on Docker Hub as `wolffaxn/rust`.
 - **Primary tooling:** Docker (with optional BuildKit via `DOCKER_BUILDKIT=1`) and GNU Make (`Makefile`)
 - **Active base image & toolchain:** `debian:trixie-slim` with `rustup-init` (`--profile minimal`), multi-arch
   (`amd64`/`arm64`), and OCI standard labels (`org.opencontainers.image.*`)
-- **Versioned variants:** `<major>.<minor>/<variant>/Dockerfile` (active: `1.100/trixie-slim/`; historical:
-  `1.47/buster-slim/`, `1.48/buster-slim/`)
+- **Versioned layout:** `<major>.<minor>/<variant>/Dockerfile` (currently `1.100/trixie-slim/`; only the latest stable
+  version is maintained)
 - **CI/CD & automation:** `.github/workflows/ci.yml` (Hadolint + Docker Buildx build + smoke tests); GitHub maintenance
   uses `.github/dependabot.yml` (`docker` and `github-actions` with 7-day cooldown), `.github/stale.yml`,
   `.github/CODEOWNERS`, and issue/PR templates
@@ -18,8 +18,7 @@ published on Docker Hub as `wolffaxn/rust`.
 
 - `VERSION` — Active Rust version (`major.minor.patch`, currently `1.100.1`) read by `Makefile` and CI
 - `Makefile` — Builds `wolffaxn/rust:<VERSION>-<OS>` and passes Git/build metadata args (`all` -> `build-trixie-slim`)
-- `1.100/trixie-slim/Dockerfile` — Active multi-stage Dockerfile (`base`, `builder`, OCI metadata) for `amd64`/`arm64`
-- `1.47/buster-slim/Dockerfile`, `1.48/buster-slim/Dockerfile` — Historical Debian Buster Dockerfiles (frozen)
+- `1.100/trixie-slim/Dockerfile` — Multi-stage Dockerfile (`base`, `builder`, OCI metadata) for `amd64`/`arm64`
 - `example/main.rs` — Minimal standalone Rust smoke-test source (compiled binary `example/helloworld` is gitignored)
 - `.editorconfig` — Repository formatting rules
 - `.github/workflows/ci.yml` — Lint, build, and smoke-test pipeline (actions pinned to 40-char commit SHAs)
@@ -81,7 +80,8 @@ docker run --rm -v "${PWD}/example:/work:ro" wolffaxn/rust:1.100.1-trixie-slim \
 ## Agent Guidelines
 
 - Keep changes minimal, focused, and aligned with `.editorconfig` and the `<major>.<minor>/<variant>/Dockerfile` layout.
-- Do not modify historical version directories (`1.47/`, `1.48/`) unless explicitly asked.
+- Only keep the latest supported Rust version directory; remove superseded `<major>.<minor>/` directories when bumping
+  to a new minor release.
 - After Dockerfile or `Makefile` changes, verify with `make` (or `docker build`) and run the `cargo`, `rustc`, `rustup`,
   and `example/main.rs` smoke checks against the built image when Docker and network access are available.
 - Update this `AGENTS.md` whenever repository structure, image variants, build targets, or CI workflows change.
