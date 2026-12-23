@@ -23,7 +23,7 @@ published on Docker Hub as `wolffaxn/rust`.
 - `.editorconfig` — Repository formatting rules
 - `.github/workflows/ci.yml` — Lint, build, and smoke-test pipeline (actions pinned to 40-char commit SHAs)
 - `.github/` — `CODEOWNERS`, `dependabot.yml`, `stale.yml`, PR template, and issue templates
-- `README.md`, `LICENSE.md`, `.gitignore` — Documentation, MIT license, and ignore rules
+- `README.md`, `CHANGELOG.md`, `LICENSE.md`, `.gitignore` — Documentation, changelog, MIT license, and ignore rules
 
 ## Build, Run & Verification Commands
 
